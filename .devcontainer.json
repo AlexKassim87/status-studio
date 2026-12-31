@@ -1,6 +1,5 @@
 {
   "name": "Status Studio Private",
-  "image": "mcr.microsoft.com/devcontainers/go:1-1.25-bookworm",
   "forwardPorts": [8791],
   "portsAttributes": {"8791":{"label":"Private WhatsApp companion","onAutoForward":"notify"}},
   "postStartCommand": "bash start-private.sh"
