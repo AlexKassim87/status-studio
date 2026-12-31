@@ -7,6 +7,10 @@
 3. Optionally trim in seconds or mute the audio. Export MP4, then review the finished clip.
 4. Use either share button, select WhatsApp and choose yourself or My Status. If unavailable, download and save to Photos first. WhatsApp may compress the video again.
 
+## Message yourself without re-encoding
+
+Open **WhatsApp · Keep original & message myself**. Enter your own international number to open a wa.me chat. The number is sent to WhatsApp only when opening the link. Verify the chat and attach your original as a Document. This shortcut does not link an account or attach files automatically. WhatsApp Status can still re-encode the video.
+
 ## How it works
 
 GitHub Pages serves index.html. Browser WebCodecs and [Mediabunny](https://mediabunny.dev/) (MPL-2.0, loaded from a CDN) encode the video locally. The app does not upload your video. Codec support and memory limits vary by device. Keep the tab open and try shorter clips if needed.

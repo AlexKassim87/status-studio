@@ -9,13 +9,21 @@
 <form><small>WHATSAPP STATUS</small><h1>Prepare your video</h1>
 <input id="file" hidden type="file" accept="video/mp4,video/quicktime,.mov,.m4v"><button type="button" id="pick">＋ Choose video</button>
 <p id="msg" role="status">MP4 or MOV · up to 150 MiB</p>
+<details id="self"><summary><b>WhatsApp · Keep original & message myself</b></summary>
+<p>Skip export to keep the original file. In your own chat, tap + or the paperclip → Document → Choose from Files or Photos. Select the original video and confirm the recipient before sending.</p>
+<a id="original" hidden download>Save original to Files</a>
+<p>Already exported? Attach the downloaded MP4 as a document instead. Posting to Status may still compress it.</p>
+<label>My WhatsApp number with country code<input type="tel" id="phone" autocomplete="off" placeholder="+60 12 345 6789" maxlength="25"></label>
+<button type="button" id="openChat">Open my WhatsApp chat ↗</button>
+<p id="notice" role="status">This opens WhatsApp without attaching a file. Your number goes to WhatsApp when you tap Open. This app does not save it.</p>
+</details>
 <div><label>Resolution<select id="w"><option>540</option><option selected>720</option><option>1080</option></select></label><label>Fixed FPS<select id="fps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label></div>
 <div><label>Quality<select id="q"><option value="18">Maximum</option><option selected value="21">High</option><option value="24">Compact</option></select></label><label>Framing<select id="fit"><option value="contain">Fit video</option><option value="cover">Crop to 9:16</option></select></label></div>
 <details><summary>Trim & audio</summary><div><label>Start (s)<input id="start" type="number" min="0" step="any" value="0" required></label><label>End (s)<input id="end" type="number" step="any" min="0" placeholder="Full length"></label></div><label><input style="width:auto" id="mute" type="checkbox"> Mute audio</label></details>
 <p id="spec"></p><progress hidden max="1"></progress>
 <button id="go" disabled>Export MP4</button><button hidden id="cancel" type="button">Cancel</button>
 <aside hidden><a download="status.mp4">Download MP4 ↓</a><p>Choose WhatsApp from the share sheet, then select yourself or My Status.</p>
-<div><button type="button">Message myself</button><button type="button">My Status</button></div></aside>
+<div><button type="button">Share MP4</button><button type="button">Share to Status</button></div></aside>
 </form></section><footer><span>Processed on this device. WhatsApp may compress your video again.</span><button style="width:auto" id="clear">Reset</button></footer></main>
 <script src="./wasm_exec.js"></script>
 <script type="module">
@@ -59,15 +67,32 @@ el('pick').onclick=()=>file.click()
 file.onchange=()=>{
  if(!file.files.length)return
  src=file.files[0];file.value=''
+ const original=el('original')
+ URL.revokeObjectURL(original.href)
+ original.hidden=!src.size
+ if(src.size){original.href=URL.createObjectURL(src);original.download=src.name}
  const invalid=!src.size||src.size>150*1048576
  if(invalid)src=null
  el('start').value=0;el('end').value=''
  preview(src);update()
- if(invalid)msg.textContent='Choose a valid video up to 150 MiB.'
+ if(src)el('self').open=true
+ if(invalid)msg.textContent='Export requires a valid video up to 150 MiB. You can still attach the original in WhatsApp.'
 }
-document.querySelectorAll('select,input:not([type=file])').forEach(c=>c.oninput=update)
+document.querySelectorAll('select,input:not([type=file]):not([type=tel])').forEach(c=>c.oninput=update)
 el('fit').onchange=()=>v.style.objectFit=el('fit').value
-el('clear').onclick=()=>location.reload()
+function openChat(){
+ const number=el('phone').value.trim().replace(/[ ()-]/g,'').replace(/^\+/,'')
+ if(!/^[1-9][0-9]{6,14}$/.test(number)){
+  el('notice').textContent='Enter your own number including country code, without a leading zero. Example: +60 12 345 6789.'
+  el('phone').focus()
+  return
+ }
+ el('notice').textContent='Check the chat is yours, then attach your video as a Document.'
+ window.open('https://wa.me/'+number,'_blank','noopener,noreferrer')
+}
+el('openChat').onclick=openChat
+el('phone').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();openChat()}}
+el('clear').onclick=()=>{el('phone').value='';location.reload()}
 el('cancel').onclick=()=>{stop=true;job?.cancel().catch(()=>{});msg.textContent='Cancelling…'}
 function lock(flag){
  busy=flag
