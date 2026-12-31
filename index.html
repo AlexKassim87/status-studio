@@ -1,72 +1,98 @@
 <!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Status Studio</title>
+<title>Status Studio • Video untuk WhatsApp</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101418;color:#f2f6fc;font:16px system-ui; color-scheme:dark}
-main{max-width:900px;margin:auto;padding:32px 20px}header{font-weight:750;letter-spacing:-.6px;font-size:21px}b,a{color:#91f7c2}small{float:right;color:#91f7c2;font:13px monospace;padding-top:7px}
-section{display:grid;grid-template-columns:4fr 5fr;gap:36px;margin-top:25px;align-items:center}
-article{background:linear-gradient(135deg,#283d42,#192029);border:1px solid #405055;border-radius:24px;overflow:hidden;position:relative;display:grid;place-items:center;aspect-ratio:9/16;width:100%}
-video{width:100%;height:100%;position:absolute;background:black}h1{font-size:34px;letter-spacing:-1.4px;margin:12px 0}
-p,label{color:#b5bfc9;font-size:14px;line-height:1.5}button,select{border:1px solid #39454e;border-radius:13px;background:#202930;padding:14px;color:white;font:600 16px system-ui;cursor:pointer;width:100%;margin:6px 0 12px}
-#go{background:#91f7c2;color:#10251b}button:disabled{opacity:.45;cursor:default}div{display:flex;gap:12px}label{flex:1;min-width:0}#msg{overflow-wrap:anywhere}#pick{border-style:dashed}#empty{text-align:center;font-size:14px}svg{display:block;margin:0 auto 12px}
-@media(max-width:660px){section{display:block;margin-top:18px}article{width:136px;margin:auto}main{padding:16px}h1{font-size:27px}}
+*{box-sizing:border-box}body{margin:0;background:#0c1014;color:#f6f7fa;font:15px system-ui;color-scheme:dark}main{max-width:960px;margin:auto;padding:26px 5%}header,footer,div{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:20px;font-weight:750;letter-spacing:-.6px;border-bottom:1px solid #30363e;padding-bottom:22px}b,a,small{color:#97f1c2}small{font:12px monospace;letter-spacing:1px}section{display:grid;grid-template-columns:4fr 5fr;gap:5%;margin:30px 0;align-items:center}article{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:9/16;border-radius:22px;background:radial-gradient(ellipse at top right,#33594e,transparent 75%),linear-gradient(140deg,#182328,#192230);border:1px solid #36484a}video{position:absolute;width:100%;height:100%;background:black;object-fit:contain}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.3px;margin:4px 0 16px}p,footer,label{font-size:14px;color:#bcc5cd;line-height:1.5}button,select,input{min-width:0;width:100%;padding:13px 10px;font:600 16px system-ui;border:1px solid #39404b;background:#1b222b;border-radius:12px;color:white;margin:6px 0 12px}button,select{cursor:pointer}button:hover{border-color:#97f1c2}button:disabled{opacity:.45;cursor:default}label{flex:1;min-width:0}#go{background:#97f1c2;color:#092717}#msg{overflow-wrap:anywhere;margin:0 0 14px}progress{width:100%;accent-color:#97f1c2}summary{cursor:pointer;color:#ccd5db;margin:8px 0 14px}footer{border-top:1px solid #30363e;padding:16px 0;font-size:13px}a{font-weight:bold}#empty{text-align:center}svg{display:block;margin:0 auto 12px}[hidden]{display:none!important}
+@media(max-width:680px){main{padding:18px}section{display:block;margin:16px 0}article{width:145px;margin:0 auto 12px}header{padding-bottom:14px}h1{margin-bottom:6px}button,select,input{padding:11px 7px}small{font-size:10px}}
 </style>
-<main><header><small>MP4 / 9:16</small><b>◩</b> Status Studio</header>
-<section><article><span id="empty"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#91f7c2" stroke-width="2"><circle cx="27" cy="27" r="25"/><path d="M22 17L37 27L22 37Z"/></svg>Pratonton</span><video controls playsinline hidden></video></article>
-<form><h1>Sediakan video status</h1>
-<input type="file" accept=".mp4,.mov,.m4v" hidden>
-<button type="button" id="pick">＋ Pilih video</button>
-<p id="msg" role="status">MP4 atau MOV sehingga 150 MiB</p>
-<div><label>Resolusi<select id="res"><option>540</option><option selected>720</option><option>1080</option></select></label>
-<label>FPS tetap<select id="fps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label></div>
-<label>Kualiti<select id="q"><option value="18">Sangat tinggi · CRF 18</option><option selected value="21">Tinggi · CRF 21</option><option value="24">Jimat ruang · CRF 24</option></select></label>
-<button id="go" disabled>Jana MP4</button>
-<aside hidden><a download="status.mp4">Muat turun MP4 ↓</a>
-<p>Pilih WhatsApp dalam menu kongsi, kemudian pilih destinasi di bawah.</p>
+<main><header><span><b>◩</b> Status Studio</span><small>MP4 / 9:16</small></header>
+<section><article><span id="empty"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#97f1c2" stroke-width="2"><circle cx="27" cy="27" r="25"/><path d="M22 17L37 27L22 37Z"/></svg>Pratonton</span><video playsinline controls hidden></video></article>
+<form><small>WHATSAPP STATUS</small><h1>Sediakan video anda</h1>
+<input id="file" hidden type="file" accept="video/mp4,video/quicktime,.mov,.m4v"><button type="button" id="pick">＋ Pilih video</button>
+<p id="msg" role="status">MP4 atau MOV · sehingga 150 MiB</p>
+<div><label>Resolusi<select id="w"><option>540</option><option selected>720</option><option>1080</option></select></label><label>FPS tetap<select id="fps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label></div>
+<div><label>Kualiti<select id="q"><option value="18">Maksimum</option><option selected value="21">Tinggi</option><option value="24">Jimat</option></select></label><label>Bingkai<select id="fit"><option value="contain">Video penuh</option><option value="cover">Potong 9:16</option></select></label></div>
+<details><summary>Potong masa & audio</summary><div><label>Mula (s)<input id="start" type="number" min="0" step="any" value="0" required></label><label>Tamat (s)<input id="end" type="number" step="any" min="0" placeholder="Akhir"></label></div><label><input style="width:auto" id="mute" type="checkbox"> Buang audio</label></details>
+<p id="spec"></p><progress hidden max="1"></progress>
+<button id="go" disabled>Jana MP4</button><button hidden id="cancel" type="button">Batalkan</button>
+<aside hidden><a download="status.mp4">Muat turun MP4 ↓</a><p>Pilih WhatsApp dalam menu kongsi, kemudian pilih penerima atau Status saya.</p>
 <div><button type="button">Chat sendiri</button><button type="button">Status saya</button></div></aside>
-<p>Video diproses pada pelayan Studio anda. Bingkai penuh dikekalkan dengan ruang hitam jika perlu. WhatsApp boleh memampatkan semula video.</p></form></section></main>
-<script>
-const $=s=>document.querySelector(s), input=$('input'), v=$('video'), msg=$('#msg'), go=$('#go'), out=$('aside')
-let result,source
-function show(file){
- URL.revokeObjectURL(v.src)
- v.src=URL.createObjectURL(file);v.hidden=false
+</form></section><footer><span>Video diproses pada peranti ini. WhatsApp boleh memampatkan semula video.</span><button style="width:auto" id="clear">Kosongkan</button></footer></main>
+<script type="module">
+const $=s=>document.querySelector(s), el=id=>$('#'+id),v=$('video'),msg=el('msg'),out=$('aside'),bar=$('progress'),go=el('go'),file=el('file')
+let src,result,job,stop=false,busy=false
+const val=id=>+el(id).value, mb=f=>(f.size/1048576).toFixed(1)+' MiB'
+function settings(){
+ const w=val('w'),h=w*16/9,fps=val('fps'),q=val('q')
+ const bitrate=Math.round(w*h*fps*({18:.21,21:.14,24:.08}[q])/100000)*100000
+ const start=val('start'),end=el('end').value===''?undefined:val('end')
+ return {w,h,fps,q,bitrate,start,end}
 }
-function reset(){
- out.hidden=true;result=null;go.disabled=!source
- if(source){show(source);msg.textContent=source.name}
+function preview(f){
+ v.pause(); URL.revokeObjectURL(v.src); v.removeAttribute('src'); v.hidden=!f
+ if(f)v.src=URL.createObjectURL(f)
 }
-$('#pick').onclick=()=>input.click()
-input.onchange=()=>{
- if(!input.files.length)return
- source=input.files[0]
- if(!source.size||source.size>150*1024**2){
- source=null;v.hidden=true;msg.textContent='Pilih fail antara 1 bait dan 150 MiB.'
- }
- reset()
+function update(){
+ if(busy)return
+ if(result){result=null;preview(src)}
+ out.hidden=true;$('a').removeAttribute('href')
+ const {w,h,fps,bitrate}=settings()
+ el('spec').textContent=w+' × '+h+' · '+fps+' FPS · H.264 · sasaran '+(bitrate/1e6).toFixed(1)+' Mbps'
+ msg.textContent=src?src.name+' · '+mb(src):'MP4 atau MOV · sehingga 150 MiB'
+ go.disabled=!src
 }
-document.querySelectorAll('select').forEach(s=>s.onchange=reset)
+el('pick').onclick=()=>file.click()
+file.onchange=()=>{
+ if(!file.files.length)return
+ src=file.files[0];file.value=''
+ const invalid=!src.size||src.size>150*1048576
+ if(invalid)src=null
+ el('start').value=0;el('end').value=''
+ preview(src);update()
+ if(invalid)msg.textContent='Pilih video sah sehingga 150 MiB.'
+}
+document.querySelectorAll('select,input:not([type=file])').forEach(c=>c.oninput=update)
+el('fit').onchange=()=>v.style.objectFit=el('fit').value
+el('clear').onclick=()=>location.reload()
+el('cancel').onclick=()=>{stop=true;job?.cancel().catch(()=>{});msg.textContent='Membatalkan…'}
+function lock(flag){
+ busy=flag
+ document.querySelectorAll('button,select,input').forEach(c=>c.disabled=flag)
+ el('cancel').disabled=false;el('cancel').hidden=bar.hidden=!flag;go.hidden=flag
+}
 $('form').onsubmit=async e=>{
  e.preventDefault()
- if(!source||go.disabled)return
- const controls=document.querySelectorAll('select,button,input')
- controls.forEach(c=>c.disabled=true)
- out.hidden=true;msg.textContent='Sedang menjana MP4… Biarkan halaman ini terbuka.'
+ if(busy||!src)return
+ update();v.pause()
+ const {w,h,fps,bitrate,start,end}=settings()
+ if((end!==undefined&&end<=start)||start>=v.duration){msg.textContent='Semak masa mula dan tamat.';return}
+ lock(true);bar.value=0;stop=false;msg.textContent='Memuatkan enjin video…'
+ let input,reason='Semak sambungan internet dan cuba lagi.'
  try{
- const r=await fetch('/export/'+['#res','#fps','#q'].map(s=>$(s).value).join('/'),{method:'POST',body:source,headers:{'X-Studio':'1'}})
- if(!r.ok||!r.headers.get('content-type')?.startsWith('video/mp4'))throw Error()
- result=new File([await r.blob()],'status.mp4',{type:'video/mp4'})
- show(result);$('a').href=v.src;out.hidden=false
- msg.textContent='Siap · '+vsize()+' · '+(result.size/1048576).toFixed(2)+' MiB'
- }catch{msg.textContent='Eksport gagal. Semak pelayan dan cuba klip MP4 yang lebih pendek.'}
- finally{controls.forEach(c=>c.disabled=false)}
+ const M=await import('https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/+esm').catch(()=>import('https://esm.sh/mediabunny@1.66.8'))
+ if(stop)return
+ reason='Pelayar tidak dapat mengekod video ini. Cuba Safari atau Chrome terkini dengan MP4 H.264.'
+ input=new M.Input({formats:M.ALL_FORMATS,source:new M.BlobSource(src)})
+ const target=new M.BufferTarget(),output=new M.Output({format:new M.Mp4OutputFormat(),target})
+ const mute=el('mute').checked
+ job=await M.Conversion.init({input,output,video:{width:w,height:h,fit:el('fit').value,codec:'avc',frameRate:fps,bitrate,forceTranscode:true},audio:mute?{discard:true}:{codec:'aac'},trim:end===undefined?{start}:{start,end}})
+ if(stop)return
+ if(!job.isValid||job.discardedTracks.some(x=>x.track.type==='video'))throw Error()
+ if(!mute&&job.discardedTracks.some(x=>x.track.type==='audio')){reason='Audio tidak disokong. Cuba video AAC atau pilih Buang audio.';throw Error()}
+ reason='Eksport gagal. Cuba potong klip atau pilih 720p pada 30 FPS.'
+ job.onProgress=p=>{bar.value=p;msg.textContent='Menjana MP4 · '+Math.round(p*100)+'%'}
+ await job.execute()
+ if(stop)return
+ result=new File([target.buffer],'status-'+w+'p-'+fps+'.mp4',{type:'video/mp4'})
+ preview(result);$('a').href=v.src;out.hidden=false
+ msg.textContent='Siap · '+mb(result)+' · '+w+' × '+h+' · '+fps+' FPS'
+ }catch(err){msg.textContent=reason;console.error(err)}
+ finally{job=null;lock(false);if(stop)msg.textContent='Eksport dibatalkan.';input?.dispose?.()}
 }
-function vsize(){let w=+$('#res').value;return w+' × '+w*16/9+' · '+$('#fps').value+' FPS'}
 document.querySelectorAll('aside button').forEach((b,i)=>b.onclick=async()=>{
- const hint=i?'Pilih Status saya. Jika tiada, simpan video ke Foto dan tambah melalui Kemas Kini.':'Pilih nama sendiri dalam WhatsApp.'
+ const hint=i?'Pilih Status saya. Jika tiada, simpan ke Foto dan tambah melalui Kemas Kini.':'Pilih nama sendiri dalam WhatsApp.'
  msg.textContent=hint
- try{
- if(!navigator.canShare?.({files:[result]}))throw Error()
- await navigator.share({files:[result]})
- }catch(e){if(e.name!=='AbortError')msg.textContent='Muat turun MP4 dan buka WhatsApp. '+hint}
+ try{if(!navigator.canShare?.({files:[result]}))throw Error()
+ await navigator.share({files:[result]})}catch(e){if(e.name!=='AbortError')msg.textContent='Muat turun MP4 dan buka WhatsApp. '+hint}
 })
+update()
 </script></html>

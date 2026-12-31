@@ -1,14 +1,14 @@
 # Status Studio
 
-Alat peribadi untuk menyediakan video WhatsApp Status. Gunakan klip SDR milik sendiri. Had input 150 MiB. Gunakan klip pendek supaya telefon mempunyai memori yang mencukupi.
+[Buka aplikasi](https://alexkassim87.github.io/status-studio/) di Safari atau Chrome terkini. Tiada akaun atau Codespace diperlukan. Video diproses dalam pelayar melalui WebCodecs dan [Mediabunny](https://mediabunny.dev/) (MPL-2.0), dimuatkan daripada CDN ketika eksport. Tiada video dihantar ke GitHub oleh aplikasi.
 
-## Komputer
-Pasang Python 3.10+ dan FFmpeg dengan libx264 dalam PATH. Jalankan `python server.py` atau `python3 server.py` dari folder projek. Buka http://127.0.0.1:8000 pada komputer yang sama.
+1. Pilih MP4 atau MOV sehingga 150 MiB. Cuba klip SDR H.264 dan AAC dahulu.
+2. Mulakan dengan 720 × 1280, 30 FPS dan kualiti Tinggi. Video penuh mengekalkan bingkai asal dengan ruang kosong. Potong 9:16 memenuhi skrin dengan memotong tepi.
+3. Jika perlu tetapkan masa mula dan tamat dalam saat. Pratonton sumber memainkan klip asal. Semak klip akhir selepas Jana MP4.
+4. Pilih WhatsApp dalam menu kongsi kemudian pilih chat sendiri atau Status saya. Jika pilihan tiada, muat turun dan simpan ke Foto. WhatsApp boleh mengekod semula video.
 
-## iPhone melalui GitHub Codespaces
-Letakkan fail projek di akar repo. Buka Codespace, tunggu pemasangan FFmpeg selesai dan jalankan `python3 server.py`. Dalam Ports, forward port 8000 secara Private dan buka alamat HTTPS dalam Safari dengan akaun GitHub sama. Video dimuat naik ke Codespace untuk diproses dan fail sementara dibuang selepas permintaan selesai. Hentikan Codespace selepas digunakan. Penggunaan tertakluk kepada kuota akaun. Jangan dedahkan pelayan kepada umum. GitHub Pages sahaja tidak menjalankan Python.
+FPS tinggi boleh mengulang bingkai. Kadar bit ialah sasaran. Sokongan HEVC, HDR, AAC dan H.264 bergantung pada peranti. Biarkan tab aktif. Jika kehabisan memori, pendekkan klip dan kurangkan resolusi.
 
-## Eksport
-Pilih MP4/MOV dan lebar 540, 720 atau 1080 piksel. Tinggi mengikut nisbah 9:16. Cuba 720, 30 FPS, CRF 21 dahulu. CRF rendah biasanya menghasilkan fail lebih besar. FPS lebih tinggi boleh mengulang bingkai. Video melintang mendapat ruang hitam. HDR mungkin berubah warna.
+## Pembangunan
 
-Tekan Jana MP4. Kedua-dua butang menggunakan menu kongsi sistem. Pilih WhatsApp kemudian nama sendiri atau Status saya secara manual. Jika tiada pilihan status, simpan ke Foto dan pilih dalam Kemas Kini. WhatsApp boleh mengekod semula fail. Untuk menyimpan salinan asal dalam chat, lampirkan MP4 sebagai dokumen.
+GitHub Pages menggunakan index.html pada main. Untuk ujian setempat jalankan `python3 -m http.server 8080 --bind 127.0.0.1` dan buka http://127.0.0.1:8080. server.py ialah API FFmpeg lama untuk kegunaan setempat sahaja dan tidak digunakan oleh laman awam.
