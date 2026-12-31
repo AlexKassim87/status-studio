@@ -1,14 +1,27 @@
 # Status Studio
 
-[Buka aplikasi](https://alexkassim87.github.io/status-studio/) di Safari atau Chrome terkini. Tiada akaun atau Codespace diperlukan. Video diproses dalam pelayar melalui WebCodecs dan [Mediabunny](https://mediabunny.dev/) (MPL-2.0), dimuatkan daripada CDN ketika eksport. Tiada video dihantar ke GitHub oleh aplikasi.
+[Open Status Studio](https://alexkassim87.github.io/status-studio/) in a recent Safari or Chrome browser. No account or server is required.
 
-1. Pilih MP4 atau MOV sehingga 150 MiB. Cuba klip SDR H.264 dan AAC dahulu.
-2. Mulakan dengan 720 × 1280, 30 FPS dan kualiti Tinggi. Video penuh mengekalkan bingkai asal dengan ruang kosong. Potong 9:16 memenuhi skrin dengan memotong tepi.
-3. Jika perlu tetapkan masa mula dan tamat dalam saat. Pratonton sumber memainkan klip asal. Semak klip akhir selepas Jana MP4.
-4. Pilih WhatsApp dalam menu kongsi kemudian pilih chat sendiri atau Status saya. Jika pilihan tiada, muat turun dan simpan ke Foto. WhatsApp boleh mengekod semula video.
+1. Choose an MP4 or MOV up to 150 MiB. SDR H.264 with AAC audio is a good starting point.
+2. Start with 720 × 1280, 30 FPS and High quality. Fit video keeps the full frame. Crop to 9:16 fills the screen by cropping the edges.
+3. Optionally trim in seconds or mute the audio. Export MP4, then review the finished clip.
+4. Use either share button, select WhatsApp and choose yourself or My Status. If unavailable, download and save to Photos first. WhatsApp may compress the video again.
 
-FPS tinggi boleh mengulang bingkai. Kadar bit ialah sasaran. Sokongan HEVC, HDR, AAC dan H.264 bergantung pada peranti. Biarkan tab aktif. Jika kehabisan memori, pendekkan klip dan kurangkan resolusi.
+## How it works
 
-## Pembangunan
+GitHub Pages serves index.html. Browser WebCodecs and [Mediabunny](https://mediabunny.dev/) (MPL-2.0, loaded from a CDN) encode the video locally. The app does not upload your video. Codec support and memory limits vary by device. Keep the tab open and try shorter clips if needed.
 
-GitHub Pages menggunakan index.html pada main. Untuk ujian setempat jalankan `python3 -m http.server 8080 --bind 127.0.0.1` dan buka http://127.0.0.1:8080. server.py ialah API FFmpeg lama untuk kegunaan setempat sahaja dan tidak digunakan oleh laman awam.
+Go compiled to WebAssembly reads the exported MP4 sample description and timing tables. Verified means the stored dimensions match and average FPS differs by less than 0.05. This checks the local export only. It does not verify every frame interval or audio. Higher FPS can duplicate frames. Bitrate is a target.
+
+## Development
+
+Build with Go 1.27.5 from the repository root:
+
+```sh
+GOOS=js GOARCH=wasm go build -ldflags="-s -w" -o verify.wasm verify.go
+cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" .
+cp "$(go env GOROOT)/LICENSE" GO-LICENSE.txt
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8080. Commit the compiled module and matching Go runtime with source changes. The legacy server.py FFmpeg API is separate from the public app.
