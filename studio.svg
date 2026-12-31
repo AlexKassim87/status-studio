@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="310" viewBox="0 0 1120 310">
+<title>Status Studio — Browser-based video tools</title>
+<defs>
+<linearGradient id="bg"><stop stop-color="#0e1926"/><stop offset="1" stop-color="#18323e"/></linearGradient>
+<linearGradient id="clip" x2=".3" y2="1"><stop stop-color="#a2f6da"/><stop offset="1" stop-color="#299698"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 28V0H28" fill="none" stroke="#8cede0" opacity=".12"/></pattern>
+</defs>
+<rect width="1120" height="310" rx="24" fill="url(#bg)"/>
+<rect x="680" width="440" height="310" rx="24" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif">
+<text x="55" y="74" font-size="19" letter-spacing="4" fill="#8cede0">VIDEO TOOLS / 9:16</text>
+<text x="50" y="172" font-size="86" font-weight="700" letter-spacing="-3" fill="#f8fafc">Status Studio</text>
+<text x="55" y="234" font-size="29" fill="#bfd0e4">Trim, frame and verify vertical video.</text>
+</g>
+<g stroke="#8cede0" stroke-width="2" fill="#143044"><rect x="741" y="65" width="100" height="180" rx="15" transform="rotate(-12 791 155)" opacity=".55"/><rect x="934" y="65" width="100" height="180" rx="15" transform="rotate(12 984 155)" opacity=".55"/></g>
+<rect x="817" y="30" width="141" height="250" rx="20" fill="url(#clip)"/>
+<circle cx="888" cy="144" r="39" fill="#0e2837"/><path fill="#c2fcea" d="M879 126l27 18-27 18z"/>
+<path stroke="#0e2837" stroke-width="4" d="M832 240h111"/><path stroke="white" stroke-width="4" d="M832 240h69"/><circle cx="901" cy="240" r="7" fill="white"/>
+</svg>
