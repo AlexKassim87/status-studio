@@ -29,6 +29,10 @@ For a custom export, choose a width of **540, 720 or 1080 pixels** and **24, 25,
 
 > WhatsApp may compress Status videos again. The app verifies the file you export before sharing.
 
+## Optional linked-device companion
+
+**Desktop only · experimental · unofficial.** [Run the local companion](COMPANION.md) to send an MP4 as a document to your own WhatsApp chat. The public site never hosts a pairing code. Linking grants account access to the desktop client. Read the security and unlinking steps before pairing. The companion cannot post a Status or send to other accounts.
+
 ## Export checks
 
 [WebCodecs and Mediabunny](index.html) encode the video locally. The [Go verifier](verify.go), compiled to WebAssembly, reads the MP4 sample description and timing tables. **Verified** means the dimensions match and the average frame rate is within 0.05 FPS of the requested value.
