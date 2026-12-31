@@ -9,6 +9,9 @@
 <form><small>WHATSAPP STATUS</small><h1>Prepare your video</h1>
 <input id="file" hidden type="file" accept="video/mp4,video/quicktime,.mov,.m4v"><button type="button" id="pick">＋ Choose video</button>
 <p id="msg" role="status">MP4 or MOV · up to 150 MiB</p>
+<label id="parts" hidden>30-second clips<select id="part"></select></label>
+<button type="button" id="auto" disabled style="background:#97f1c2;color:#092717">Optimize for Status</button>
+<p>One tap · 720 × 1280 · 30 FPS · High quality · Full frame. Uses your selected time range. WhatsApp may still compress it.</p>
 <details id="self"><summary><b>WhatsApp · Keep original & message myself</b></summary>
 <p>Skip export to keep the original file. In your own chat, tap + or the paperclip → Document → Choose from Files or Photos. Select the original video and confirm the recipient before sending.</p>
 <a id="original" hidden download>Save original to Files</a>
@@ -21,7 +24,7 @@
 <div><label>Quality<select id="q"><option value="18">Maximum</option><option selected value="21">High</option><option value="24">Compact</option></select></label><label>Framing<select id="fit"><option value="contain">Fit video</option><option value="cover">Crop to 9:16</option></select></label></div>
 <details><summary>Trim & audio</summary><div><label>Start (s)<input id="start" type="number" min="0" step="any" value="0" required></label><label>End (s)<input id="end" type="number" step="any" min="0" placeholder="Full length"></label></div><label><input style="width:auto" id="mute" type="checkbox"> Mute audio</label></details>
 <p id="spec"></p><progress hidden max="1"></progress>
-<button id="go" disabled>Export MP4</button><button hidden id="cancel" type="button">Cancel</button>
+<button id="go" disabled>Export custom MP4</button><button hidden id="cancel" type="button">Cancel</button>
 <aside hidden><a download="status.mp4">Download MP4 ↓</a><p>Choose WhatsApp from the share sheet, then select yourself or My Status.</p>
 <div><button type="button">Share MP4</button><button type="button">Share to Status</button></div></aside>
 </form></section><footer><span>Processed on this device. WhatsApp may compress your video again.</span><button style="width:auto" id="clear">Reset</button></footer></main>
@@ -42,7 +45,7 @@ async function inspect(buffer){
  }catch{loading=null;return null}
 }
 const $=s=>document.querySelector(s), el=id=>$('#'+id),v=$('video'),msg=el('msg'),out=$('aside'),bar=$('progress'),go=el('go'),file=el('file')
-let src,result,job,stop=false,busy=false
+let duration,src,result,job,stop=false,busy=false
 const val=id=>+el(id).value, mb=f=>(f.size/1048576).toFixed(1)+' MiB'
 function settings(){
  const w=val('w'),h=w*16/9,fps=val('fps'),q=val('q')
@@ -57,11 +60,11 @@ function preview(f){
 function update(){
  if(busy)return
  if(result){result=null;preview(src)}
- out.hidden=true;$('a').removeAttribute('href')
+ out.hidden=true;$('aside a').removeAttribute('href')
  const {w,h,fps,bitrate}=settings()
  el('spec').textContent=w+' × '+h+' · '+fps+' FPS · H.264 · target '+(bitrate/1e6).toFixed(1)+' Mbps'
  msg.textContent=src?src.name+' · '+mb(src):'MP4 or MOV · up to 150 MiB'
- go.disabled=!src
+ go.disabled=el("auto").disabled=!src
 }
 el('pick').onclick=()=>file.click()
 file.onchange=()=>{
@@ -75,10 +78,31 @@ file.onchange=()=>{
  if(invalid)src=null
  el('start').value=0;el('end').value=''
  preview(src);update()
- if(src)el('self').open=true
+ duration=Infinity;el('parts').hidden=true
+ el('part').replaceChildren()
  if(invalid)msg.textContent='Export requires a valid video up to 150 MiB. You can still attach the original in WhatsApp.'
 }
 document.querySelectorAll('select,input:not([type=file]):not([type=tel])').forEach(c=>c.oninput=update)
+v.onloadedmetadata=()=>{
+ if(result||!src||!Number.isFinite(v.duration)||v.duration<=30||el('part').options.length)return
+ duration=v.duration;const parts=el('part')
+ parts.add(new Option('Full video','all'))
+ for(let i=0;i<v.duration&&i<30000;i+=30)parts.add(new Option('Clip '+(i/30+1)+' · '+i+'–'+Math.min(i+30,v.duration).toFixed(1)+' s',i))
+ el('parts').hidden=false
+}
+el('part').onchange=()=>{
+ const value=el('part').value
+ el('start').value=value==='all'?0:+value
+ el('end').value=value==='all'?'':Math.min(+value+30,srcDuration())
+ update()
+}
+function srcDuration(){return duration}
+el('auto').onclick=()=>{
+ for(const [key,value] of Object.entries({w:720,fps:30,q:21,fit:'contain'}))el(key).value=value
+ v.style.objectFit='contain'
+ update()
+ $('form').requestSubmit()
+}
 el('fit').onchange=()=>v.style.objectFit=el('fit').value
 function openChat(){
  const number=el('phone').value.trim().replace(/[ ()-]/g,'').replace(/^\+/,'')
@@ -97,7 +121,7 @@ el('cancel').onclick=()=>{stop=true;job?.cancel().catch(()=>{});msg.textContent=
 function lock(flag){
  busy=flag
  document.querySelectorAll('button,select,input').forEach(c=>c.disabled=flag)
- el('cancel').disabled=false;el('cancel').hidden=bar.hidden=!flag;go.hidden=flag
+ el('auto').hidden=flag;el('cancel').disabled=false;el('cancel').hidden=bar.hidden=!flag;go.hidden=flag
 }
 $('form').onsubmit=async e=>{
  e.preventDefault()
@@ -126,7 +150,7 @@ $('form').onsubmit=async e=>{
  const measured=await inspect(target.buffer)
  if(stop)return
  result=new File([target.buffer],'status-'+w+'p-'+fps+'.mp4',{type:'video/mp4'})
- preview(result);$('a').href=v.src;out.hidden=false
+ preview(result);$('aside a').href=v.src;out.hidden=false
  const matches=measured && measured.width===w && measured.height===h && Math.abs(measured.fps-fps)<0.05
  msg.textContent=measured ?
  (matches?'Verified':'Settings differ')+' · '+measured.width+' × '+measured.height+' · '+Number(measured.fps.toFixed(2))+' FPS avg · '+measured.frames+' frames · '+mb(result) :

@@ -4,7 +4,7 @@
 
 1. Choose an MP4 or MOV up to 150 MiB. SDR H.264 with AAC audio is a good starting point.
 2. Start with 720 × 1280, 30 FPS and High quality. Fit video keeps the full frame. Crop to 9:16 fills the screen by cropping the edges.
-3. Optionally trim in seconds or mute the audio. Export MP4, then review the finished clip.
+3. Optionally trim in seconds or mute the audio. Choose Optimize for Status for a 720p30 full-frame export or Export custom MP4 for manual settings. For videos longer than 30 seconds, select individual clips and export each separately, then review the finished clip.
 4. Use either share button, select WhatsApp and choose yourself or My Status. If unavailable, download and save to Photos first. WhatsApp may compress the video again.
 
 ## Message yourself without re-encoding
