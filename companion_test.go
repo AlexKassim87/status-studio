@@ -30,3 +30,20 @@ func TestLocalOnly(t *testing.T) {
 		}
 	}
 }
+
+func TestPrivateForward(t *testing.T) {
+	old := origin
+	defer func() { origin = old; forwarded = "" }()
+	forwarded = "studio-test-8791.app.github.dev"
+	origin = "https://" + forwarded
+	for _, h := range []string{host, forwarded, "localhost:8791", "other.example"} {
+		r := httptest.NewRequest("GET", "/", nil)
+		r.Host = h
+		r.Header.Set("Origin", origin)
+		w := httptest.NewRecorder()
+		localHandler(nil, "token").ServeHTTP(w, r)
+		if (w.Code == 200) != (h != "other.example") {
+			t.Fatal(h, w.Code)
+		}
+	}
+}

@@ -24,7 +24,9 @@ import (
 )
 
 const host = "127.0.0.1:8791"
-const origin = "http://" + host
+
+var origin = "http://" + host
+var forwarded string
 
 var pair struct {
 	sync.Mutex
@@ -38,6 +40,14 @@ func must(err error) {
 	}
 }
 func main() {
+	if os.Getenv("CODESPACES") == "true" {
+		name := os.Getenv("CODESPACE_NAME")
+		if name == "" {
+			log.Fatal("Missing Codespace name")
+		}
+		forwarded = name + "-8791.app.github.dev"
+		origin = "https://" + forwarded
+	}
 	dir, err := os.UserConfigDir()
 	must(err)
 	dir = filepath.Join(dir, "status-studio")
@@ -67,6 +77,9 @@ func main() {
 					pair.image, _ = qr.Encode(ev.Code, qr.Medium, 320)
 				}
 				pair.Unlock()
+				if ev.Event == "timeout" && forwarded != "" {
+					os.Exit(75)
+				}
 			}
 		}()
 	}
@@ -77,10 +90,10 @@ func main() {
 }
 
 const page = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="token" content="%s"><title>Status Studio · Local companion</title>
+<meta name="token" content="%s"><title>Status Studio · Private companion</title>
 <style>body{background:#0e1926;color:#eee;font:17px/1.5 system-ui;margin:6vh auto;padding:24px;max-width:560px}button,input{font:inherit;padding:12px;max-width:90vw}button{background:#97f1c2;border:0;border-radius:10px}button:disabled{opacity:.4}a,b{color:#97f1c2}img{max-width:80vw}</style>
-<b>STATUS STUDIO / LOCAL</b><h1>Message yourself</h1>
-<p>Unofficial WhatsApp companion. Linking grants this computer account access. Only scan on a computer you control. Never share this QR.</p>
+<b>STATUS STUDIO / PRIVATE</b><h1>Message yourself</h1>
+<p>Unofficial WhatsApp companion. Linking grants the host account access. In Codespaces, keep port 8791 private. Session keys are stored on that host. Never share this QR.</p>
 <div id="pair"><p>On your phone, open WhatsApp → Linked devices → Link a device. Restart the companion if pairing expires.</p><img hidden alt="Private WhatsApp pairing code"></div>
 <p id="state">Connecting…</p>
 <a href="https://alexkassim87.github.io/status-studio/" target="_blank" rel="noopener noreferrer">Open video editor ↗</a>
@@ -118,9 +131,9 @@ poll()`
 func localHandler(client *whatsmeow.Client, token string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
-		w.Header().Set("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; style-src 'unsafe-inline'; script-src 'self'; form-action 'none'")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; img-src 'self' blob:; frame-ancestors 'none'; style-src 'unsafe-inline'; script-src 'self'; form-action 'none'")
 		w.Header().Set("Cross-Origin-Resource-Policy", "same-origin")
-		if r.Host != host || (r.Header.Get("Origin") != "" && r.Header.Get("Origin") != origin) {
+		if (r.Host != host && (forwarded == "" || r.Host != forwarded) && (forwarded == "" || r.Host != "localhost:8791")) || (r.Header.Get("Origin") != "" && r.Header.Get("Origin") != origin) {
 			http.Error(w, "Local access only", 403)
 			return
 		}

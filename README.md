@@ -31,7 +31,7 @@ For a custom export, choose a width of **540, 720 or 1080 pixels** and **24, 25,
 
 ## Optional linked-device companion
 
-**Desktop only · experimental · unofficial.** [Run the local companion](COMPANION.md) to send an MP4 as a document to your own WhatsApp chat. The public site never hosts a pairing code. Linking grants account access to the desktop client. Read the security and unlinking steps before pairing. The companion cannot post a Status or send to other accounts.
+**Private Codespace or desktop · experimental · unofficial.** [Run the local companion](COMPANION.md) to send an MP4 as a document to your own WhatsApp chat. The public site never hosts a pairing code. Linking grants account access to the desktop client. Read the security and unlinking steps before pairing. The companion cannot post a Status or send to other accounts.
 
 ## Export checks
 
